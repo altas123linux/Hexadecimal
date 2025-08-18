@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cmath>
 using namespace std;
 
 int main()
@@ -21,7 +22,11 @@ int main()
         else
             cout << "Error: División por cero" << endl;
     }
+    else if (op == "^")
+        cout << "Resultado: " << pow(a, b) << endl;
+
     else
         cout << "Error: Operador inválido" << endl;
+
     return 0;
 }

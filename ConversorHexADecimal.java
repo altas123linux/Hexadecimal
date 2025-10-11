@@ -27,4 +27,34 @@ public class ConversorHexADecimal {
         }
         scanner.close();
     }
+
+    //método del conversor:
+    public static double hexFlotanteADecimal(String hexString) throws NumberFormatException{
+
+        //validamos la entrada:
+        if(!hexString.matches("[0-9A-F]+\\\\.[0-9A-F]+")){
+            throw new NumberFormatException("Formato no válido.");
+        }
+
+        //separamos la parte entera de la parte decimal del número:
+        String[] partes = hexString.split("\\.");
+        String parteEntera = partes[0];
+        String parteFraccionaria = partes[1];
+
+        //convertimos la parte entera:
+        long entero = Long.parseLong(parteEntera, 16);
+
+        //convertimos la parte fraccionaria:
+        double fraccion = 0.0;
+
+        for(int i = 0; i < parteFraccionaria.length(); i++){
+            char c = parteFraccionaria.charAt(i);
+            int valorDigito = Character.digit(c, 16);
+            fraccion += valorDigito / Math.pow(16, i + 1);
+        }
+
+        //combinamos la parte entera con la parte fraccionaria:
+        return entero + fraccion;
+        
+    }
 }

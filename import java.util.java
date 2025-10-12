@@ -2,10 +2,20 @@ import java.util.Scanner;
 
 public class ConversorHexADecimal {
 
+    //Se crea una expresion regular que permite la validacion de entrada con una constante
+    private static final String REGEX = "^[0-9A-F]+(\\.[0-9A-F]+)?$";
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Ingrese un número hexadecimal (ej. 1A, 3.C, FF.F):");
         String hexString = scanner.nextLine().toUpperCase(); // Convertir a mayúsculas para manejar A-F
+
+        //en este segmento se valida la entrada del numero hexadecimal
+        if (!hexString.matches(REGEX)){
+            System.out.println("Por favor ingrese un numero hexadecimal valido.");
+            scanner.close();
+            return;
+        }
 
         if (hexString.contains(".")) {
             // Caso de número hexadecimal de punto flotante
@@ -26,4 +36,5 @@ public class ConversorHexADecimal {
             }
         }
         scanner.close();
+
     }

@@ -36,6 +36,20 @@ public class ConversorHexADecimal {
             }
         }
         scanner.close();
+    }
+            //Se crea la funcion hexFlotanteADecimal para conversion de punto flotante a decimal
 
+            public static double hexFlotanteADecimal(String hexadecimal) {
+                String[] partes = hexadecimal.split("\\.");
+                String parteEntera = partes[0];
+                String parteFraccionaria = partes[1];
+                long entero = Long.parseLong(parteEntera, 16);
+                double fraccion = 0.0;
+                for (int i = 0; i < parteFraccionaria.length(); i++) {
+                    char hex = parteFraccionaria.charAt(i);
+                    int digit = Character.digit(hex, 16);
+                    fraccion += digit / Math.pow(16, i + 1);
+                }
+                return entero + fraccion;
     }
 }

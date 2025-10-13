@@ -32,10 +32,30 @@ public class ConversorHexADecimal {
                 System.out.printf("El valor decimal (entero) de %s es: %d%n", hexString, decimalValue);
             } catch (NumberFormatException e) {
                 System.out.println(
-                        "Error: Formato hexadecimal entero no válido. Asegúrese de que no contenga caracteres no validos en el sistema hexadecimal.");
+                        "Error: El número ingresado no es válido en base 16 (solo 0–9 y A–F).");
             }
         }
         scanner.close();
 
+    }
+    //Se crea la funcion hexFlotanteADecimal para conversion de punto flotante a decimal
+    public static double hexFlotanteADecimal(String hexadecimal) {
+        try {
+            String[] partes = hexadecimal.split("\\.");
+            String parteEntera = partes[0];
+            String parteFraccionaria = partes.length > 1 ? partes[1] : "0";
+
+            long entero = Long.parseLong(parteEntera, 16);
+            double fraccion = 0.0;
+            for (int i = 0; i < parteFraccionaria.length(); i++) {
+                char hex = parteFraccionaria.charAt(i);
+                int digit = Character.digit(hex, 16);
+                if (digit == -1) throw new NumberFormatException();
+                fraccion += digit / Math.pow(16, i + 1);
+            }
+            return entero + fraccion;
+        } catch (Exception e) {
+            throw new NumberFormatException("Error al convertir número hexadecimal flotante.");
+        }
     }
 }
